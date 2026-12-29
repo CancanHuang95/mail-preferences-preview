@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>이메일 수신거부 · Unsubscribe</title>
-  <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xuupYhtBpBfjxtCWkRoR2Z7cYu0pryIj3MfbxnXLoJQ='; style-src 'sha256-zmFrD0DowyCW9Os9JoFU7eh5ooKcCjPj9EwjOd6Xf6Y='; connect-src https://kr-mail-preferences.pages.dev; base-uri 'none'; form-action 'none'"><style>:root{--ink:#141417;--soft:#5b5d66;--line:#e2e3e8;--bg:#f6f7f8;--accent:#3ce5dc;
+  <title>이메일 수신거부 · Unsubscribe | TikTok Shop Korea</title>
+  <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-461qdszAthu3ueJAaKZzzkX+BnCF/B6pWv6ciXx6JYE='; style-src 'sha256-vzrTErtuNjQRYseh8o9BjEiTM6FvULQ2yXt8mOU4uJk='; connect-src https://kr-mail-preferences.pages.dev; base-uri 'none'; form-action 'none'"><style>:root{--ink:#141417;--soft:#5b5d66;--line:#e2e3e8;--bg:#f6f7f8;--accent:#3ce5dc;
   font:100%/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}
@@ -89,9 +89,56 @@ input{accent-color:#0c0d11;margin:0;width:19px;height:19px;flex:none;cursor:poin
   .mailbox{font-size:.86rem}
 }
 
-main{padding-top:clamp(24px,10vh,100px)} @media(max-width:480px){main{padding-top:16px}}</style>
+:root{--bg:#f6f7f9;--ink:#121214;--soft:#53545c;--accent:#5dded5}
+header{font-size:clamp(26px,5.4vw,31px);margin:clamp(30px,6vh,60px) auto clamp(25px,4vh,40px)}
+header b{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900;letter-spacing:-.058em;-webkit-text-stroke:.025em}
+header span{font-size:.74em;letter-spacing:-.035em;line-height:1.02;margin-left:.7em;padding-left:.7em}
+main{width:min(488px,calc(100% - 28px))}
+.card{padding:32px;border:1px solid #17181c0c;border-radius:16px;box-shadow:0 4px 18px #16182006}
+body:not([data-state]) .badge,[data-state=confirm] .badge{display:none}
+[data-state=confirm] .headline h1{font-size:1.75rem;font-weight:800;letter-spacing:-.045em}
+[data-state=confirm] .subtitle{margin-top:4px;font-size:1.1rem}
+.receipt .preview-address{display:none}
+[data-state=confirm] .receipt .preview-address{display:flex;border-radius:9px;background:#f5f6f8;margin:26px 0 22px;padding:14px 15px}
+.mailbox b{font-weight:600;letter-spacing:0}
+#body{font-size:1.05rem;line-height:1.58;letter-spacing:-.017em}
+.translation{line-height:1.46;margin-top:8px}
+.primary{min-height:54px;margin-top:26px}
+#confirm{flex-direction:row;column-gap:11px}
+#confirm span{border-left:1px solid #ffffff70;padding:0 0 0 11px}
+#confirm,.actions button{font-weight:700}
+.notice{margin:16px 0 0;line-height:1.5}
+.notice span{margin-top:3px}
+fieldset label{min-height:52px;padding:8px 0}
+label small{font-size:.875rem;line-height:1.3}
+#skip{min-width:85px}
+.actions button{margin-top:0}
+#details .mailbox{margin-top:18px}
+#details dl{margin-top:9px}
+@media(max-width:520px){
+ header{margin:31px auto 26px}
+ main{width:calc(100% - 24px)}
+ .card{padding:26px 21px;border-radius:13px}
+ [data-state=confirm] .headline h1{font-size:1.54rem}
+ [data-state=confirm] .subtitle{font-size:1.025rem}
+ [data-state=confirm] .receipt .preview-address{margin:22px 0 19px;padding:13px}
+ #body{font-size:1rem}
+ .translation{font-size:.965rem}
+ #confirm{margin-top:22px;min-height:50px}
+ .notice{font-size:.84rem}
+ .headline h1{font-size:1.22rem}
+ .headline .subtitle{font-size:.94rem}
+ .badge{width:32px}
+ .card #survey{padding-top:18px;margin-top:17px}
+ .actions{flex-wrap:nowrap;gap:6px}
+ .actions button{padding:10px 7px;gap:6px}
+ #send span{padding-left:7px}
+}
+@media(max-width:360px){.card{padding:23px 16px}.headline h1{font-size:1.09rem}#confirm{font-size:.93rem;column-gap:7px}#confirm span{padding-left:7px}.actions button{font-size:.88rem} .actions #skip{min-width:64px}dl div{display:flex}}
+</style>
 </head>
 <body>
+  <header lang="en"><b>TikTok Shop</b><span>Korea</span></header>
   <main>
     <article class="card receipt">
       <section role="status" aria-live="polite" aria-atomic="true">
@@ -99,9 +146,11 @@ main{padding-top:clamp(24px,10vh,100px)} @media(max-width:480px){main{padding-to
           <svg class="badge" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path id="mark" d="M10 13H30V27H10Z M10 13L20 21L30 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div><h1 id="title" tabindex="-1">이메일 수신거부</h1><p id="en" lang="en" class="subtitle">Unsubscribe from emails</p></div>
         </div>
+        <p hidden class="mailbox preview-address" lang="en"><svg class="mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a1.6 1.6 0 0 0 2 0l8-6"/></svg><b id="mail-preview"></b></p>
         <p id="body"></p>
         <p id="english" class="translation" lang="en"></p>
         <div id="details" hidden>
+          <p class="mailbox" lang="en"><svg class="mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a1.6 1.6 0 0 0 2 0l8-6"/></svg><b id="recipient"></b></p>
           <dl id="dates">
             <div><dt>신청일 <span lang="en">/ Requested</span></dt><dd id="requested"></dd></div>
             <div><dt>처리일 <span lang="en">/ Processed</span></dt><dd id="processed"></dd></div>
@@ -147,12 +196,12 @@ async function sendReceipt(url,init){
   }
 }
 const el=id=>document.getElementById(id);
-const success=['이 주소로 크리에이터 모집 관련 광고 이메일이 더 이상 발송되지 않습니다.',
-  'This address will no longer receive promotional emails about creator recruitment.'];
+const success=['이 주소로 TikTok Shop Korea의 크리에이터 모집 관련 광고 이메일이 더 이상 발송되지 않습니다.',
+  'This address will no longer receive promotional emails about creator recruitment from TikTok Shop Korea.'];
 const copy={
   confirm:['이메일 수신거부','Unsubscribe from emails',
-    '아래 버튼을 누르시면 크리에이터 모집 관련 광고 이메일을 더 이상 받지 않게 됩니다.',
-    'Select “Confirm unsubscribe” to stop receiving promotional emails about creator recruitment.'],
+    '수신거부를 선택하시면 TikTok Shop Korea의 크리에이터 모집 관련 광고 이메일을 더 이상 받지 않습니다.',
+    'You’ll stop receiving promotional emails about creator recruitment from TikTok Shop Korea.'],
   done:['수신거부가 완료되었습니다','You’ve been unsubscribed',...success],
   repeat:['이미 수신거부한 이메일입니다','You’re already unsubscribed',...success],
   busy:['수신거부를 처리하고 있습니다','Processing your request…','',''],
@@ -166,8 +215,19 @@ const copy={
     '다시 시도하거나 원본 이메일에 ‘수신거부’라고 답장해 주세요.',
     'Please try again or reply “Unsubscribe” to the original email.']
 };
-const token=location.hash.slice(1);
-const validToken=/^[A-Za-z0-9_-]{43}$/.test(token) && window.self===window.top;
+const fragment=location.hash.slice(1);
+const [token,displayHint]=fragment.split('~');
+const validToken=/^[A-Za-z0-9_-]{43}(~[A-Za-z0-9_-]{1,370})?$/.test(fragment) && window.self===window.top;
+const maskOK=value=>typeof value==='string'&&/^[a-z0-9_]?•{5}[a-z0-9._+-]{0,3}@[a-z0-9.-]+$/i.test(value);
+const masked=(()=>{
+  if(!validToken||!displayHint)return '';
+  try{
+    const bytes=atob(displayHint.replace(/-/g,'+').replace(/_/g,'/'));
+    const label=new TextDecoder().decode(Uint8Array.from(bytes,c=>c.charCodeAt(0)));
+    return maskOK(label)?label:'';
+  }catch{return ''}
+})();
+
 const completed=state=>state==='done'||state==='repeat';
 function display(state,record={}){
   document.body.dataset.state=state;
@@ -178,6 +238,11 @@ function display(state,record={}){
   el('retry').hidden=state!=='error';
   el('details').hidden=!completed(state);
   el('survey').hidden=!((completed(state)||state==='pending')&&token&&!record.answered);
+  const label = masked || (completed(state) && maskOK(record.label) ? record.label : '');
+  for (const id of ['recipient','mail-preview']) {
+    el(id).textContent=label;
+    el(id).parentElement.hidden=!label;
+  }
   for(const k of ['requested','processed'])el(k).textContent=record[k]?record[k]+' (KST)':'';
 }
 window.addEventListener('hashchange',()=>location.reload());
@@ -186,7 +251,7 @@ const post=(path,obj)=>sendReceipt('https://kr-mail-preferences.pages.dev'+path,
 let running=false;
 async function submit(event){
   if(running||!event.isTrusted||window.top!==window.self||!validToken||document.prerendering||document.visibilityState!=='visible')return;
-  if(location.hash.slice(1)!==token)return display('invalid');
+  if(location.hash.slice(1)!==fragment)return display('invalid');
   running=true;
   display('busy');
   try{
@@ -197,7 +262,7 @@ async function submit(event){
     if(data.state==='pending'&&data.requested)return display('pending',data);
     if(!completed(data.state)||!data.requested||!data.processed)throw Error();
     display(data.state,data);
-    try {history.replaceState(data,'',location.pathname)}catch{}
+    try {history.replaceState({...data,label:masked},'',location.pathname)}catch{}
   }catch{running=false;display('error')}
   finally{el('title').focus({preventScroll:true})}
 }
