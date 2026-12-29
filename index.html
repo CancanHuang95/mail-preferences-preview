@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-L+0zCkuwAQf2DFK+517KpF6dZhPzKuysa+MgREnOU9Q='; connect-src https://kr-mail-preferences.pages.dev; base-uri 'none'; form-action 'none'">
 <title>이메일 수신 설정 · Email preferences</title>
 <style>
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ footer [lang=en]{font-size:12px}
 #confirmed:target{display:block}
 #confirmed:target+#start{display:none}
 @media(max-width:480px){body{background:white}main{margin:22px auto}.panel{padding:22px 12px;box-shadow:none;border:0}footer{margin:8px 10px 0;padding-top:20px;border-top:1px solid #eee}}
-</style>
+[hidden]{display:none!important}button,select{font:inherit;padding:9px 12px;border:1px solid #bdc5cb;border-radius:9px;background:white;color:#17191e;cursor:pointer}select{width:100%;margin:10px 0 18px;font-size:14px}button+button{margin-left:8px}#send{background:#191c22;color:white}#survey{margin-top:18px}#msg,#note{font-size:14px;line-height:1.6;color:#46535e}a[aria-disabled]{opacity:.55}</style>
 </head>
 <body>
 <main>
@@ -36,7 +36,13 @@ footer [lang=en]{font-size:12px}
 <p lang="en">Confirmation step complete</p>
 <p>이 페이지에서는 수신 설정이 변경되지 않습니다.</p>
 <p lang="en">Your email preferences have not changed.</p>
-<a href="#start">처음으로 돌아가기 <span lang="en">Back to the first step</span></a>
+<div id="survey" hidden>
+<label for="reason">수신거부 이유 (선택) / Reason (optional)</label>
+<select id="reason"><option value="">선택하기 / Select</option><option value="frequency">이메일이 너무 자주 와요 / Too frequent</option>
+<option value="no_interest">관심이 없어요 / Not interested</option><option value="no_consent">신청한 적이 없어요 / Never signed up</option>
+<option value="irrelevant">관련이 없어요 / Not relevant</option><option value="other">기타 / Other</option></select>
+<button id="send" type="button">제출 / Submit</button><button id="skip" type="button">건너뛰기 / Skip</button>
+</div><p id="msg" role="status"></p><a href="#start">처음으로 돌아가기 <span lang="en">Back to the first step</span></a>
 </section>
 <section class="panel" id="start" tabindex="-1">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
@@ -44,11 +50,75 @@ footer [lang=en]{font-size:12px}
 <p lang="en">Unsubscribe from emails</p>
 <p>크리에이터 모집 관련 광고 이메일 수신을 중단하시겠어요?</p>
 <p lang="en">Would you like to stop receiving promotional emails about creator recruitment?</p>
-<a href="#confirmed">수신거부 확인 <span lang="en">Confirm unsubscribe</span></a>
+<a href="#confirmed">수신거부 확인 <span lang="en">Confirm unsubscribe</span></a><p id="note" role="status"></p>
 </section>
-<footer>미리보기 전용 · 실제 수신 설정은 변경되지 않습니다.<br>
+<footer id="info">미리보기 전용 · 실제 수신 설정은 변경되지 않습니다.<br>
 <span lang="en">Preview only. No changes will be saved.</span><br>
 <span lang="zh-CN">仅供预览，点击不会实际退订。</span></footer>
 </main>
-</body>
+<script>(() => {
+  const key=location.hash.slice(1);
+  if(!key||key==='start'||key==='confirmed')return;
+  const get=id=>document.getElementById(id);
+  const a=get('start').querySelector('a');
+  const done=get('confirmed'), pending=get('start'), note=get('note');
+  const api='https://kr-mail-preferences.pages.dev/api/';
+  const valid=/^[a-zA-Z0-9_-]{43}$/.test(key);
+  if(!valid){a.hidden=true;note.textContent='유효하지 않은 링크입니다. / Invalid test link.';return}
+  a.removeAttribute('href');a.setAttribute('role','button');a.tabIndex=0;
+  a.style.cursor='pointer';
+  const setText=(root,ko,en)=>{
+    root.textContent=ko;
+    const line=document.createElement('span');
+    line.lang='en';line.style.display='block';line.textContent=en;root.append(line);
+  };
+  setText(get('info'),'테스트용 주소에만 적용됩니다.','Only a fictional test address will be updated.');
+  get('info').append('仅写入测试名单，不会影响真实订阅。');
+  let busy=false;
+  async function record(path,extra){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+    try {
+      const r=await fetch(api+path,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({token:key,...extra}),signal:controller.signal});
+      if(!r.ok)throw Error();
+      return await r.json();
+    }finally{clearTimeout(timer)}
+  }
+  async function confirm(event){
+    event.preventDefault();
+    if(!event.isTrusted||busy||document.prerendering||document.visibilityState!=='visible'||key!==location.hash.slice(1))return;
+    busy=true;note.textContent='처리 중… / Processing…';a.setAttribute('aria-disabled','true');
+    try{
+      const result=await record('opt-out',{confirmed:true});
+      if(!['done','repeat'].includes(result.state)||!result.processed)throw Error();
+      pending.hidden=true;done.style.display='block';
+      done.querySelector('h1').textContent=result.state==='repeat'?'이미 수신거부한 이메일입니다':'수신거부가 완료되었습니다';
+      const lines=done.querySelectorAll('p');
+      lines[0].textContent=result.state==='repeat'?'Already unsubscribed':'You’ve been unsubscribed';
+      lines[1].textContent='처리일 / Processed '+result.processed+' (KST)';
+      lines[2].textContent='';done.querySelector('a').hidden=true;
+      get('survey').hidden=result.answered;done.focus();
+      try{history.replaceState(null,'',location.pathname)}catch{}
+    }catch{
+      setText(note,'처리 결과를 확인할 수 없습니다. 다시 시도해 주세요.','Could not confirm. Retry using the button above.');
+      busy=false;a.removeAttribute('aria-disabled');
+    }
+  }
+  a.addEventListener('click',confirm);
+  a.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' ')confirm(ev)});
+  get('skip').onclick=()=>{get('survey').hidden=true;get('msg').textContent='이제 창을 닫으셔도 됩니다. / You may close this window.'};
+  get('send').onclick=async ev=>{
+    const reason=get('reason').value;
+    if(!ev.isTrusted||!reason||get('send').disabled)return;
+    get('send').disabled=get('skip').disabled=true;
+    try{
+      if((await record('feedback',{reason})).accepted!==true)throw Error();
+      get('survey').hidden=true;
+      setText(get('msg'),'의견을 보내 주셔서 감사합니다.','Thank you for your feedback.');
+    }catch{
+      setText(get('msg'),'수신거부는 완료되었습니다. 의견을 다시 보내 주세요.','Unsubscribe saved. Please retry sending feedback.');
+    }finally{get('send').disabled=get('skip').disabled=false}
+  };
+})();
+</script></body>
 </html>
