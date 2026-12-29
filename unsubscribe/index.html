@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>이메일 수신거부 · Unsubscribe</title>
+  <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xuupYhtBpBfjxtCWkRoR2Z7cYu0pryIj3MfbxnXLoJQ='; style-src 'sha256-zmFrD0DowyCW9Os9JoFU7eh5ooKcCjPj9EwjOd6Xf6Y='; connect-src https://kr-mail-preferences.pages.dev; base-uri 'none'; form-action 'none'"><style>:root{--ink:#141417;--soft:#5b5d66;--line:#e2e3e8;--bg:#f6f7f8;--accent:#3ce5dc;
+  font:100%/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,dl,dd,fieldset,legend{margin:0;padding:0}
+body{overflow-wrap:anywhere;word-break:keep-all;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;justify-content:center;line-height:1;letter-spacing:-.045em;
+  color:#07070a;font-size:clamp(1.65rem,6vw,2.12rem);margin:clamp(30px,7vh,74px) auto clamp(24px,4.25vh,46px)}
+header b{font-weight:850}
+header span{margin-left:14px;padding-left:14px;border-left:1.5px solid #98999f;font-size:.78em;letter-spacing:-.025em}
+main{width:min(526px,100% - 32px);margin:auto;padding-bottom:48px}
+.card{background:white;padding:clamp(24px,6vw,38px);border-radius:16px;
+  box-shadow:0 5px 20px #10121c08,0 1px 4px #10121c07;border:1px solid #10121c0b}
+h1{font-size:clamp(1.55rem,5vw,1.8rem);font-weight:750;line-height:1.34;letter-spacing:-.04em;text-wrap:balance}
+.subtitle{margin-top:2px;font-size:1.05rem;color:var(--soft);letter-spacing:-.01em}
+.mailbox{display:flex;align-items:center;gap:10px;background:#f5f6f8;padding:14px 16px;border-radius:9px;margin:24px 0 21px}
+.mailbox b{font-weight:550;line-height:1.4;letter-spacing:.01em;min-width:0}
+.mail{flex-shrink:0;width:20px;height:20px;color:#474952}
+.translation{color:var(--soft);font-size:1rem;line-height:1.43;margin-top:7px}
+button,.primary{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;min-height:50px;
+  font:inherit;font-weight:650;border:0;border-radius:8px;cursor:pointer;background:white;color:var(--ink);text-decoration:none}
+button span,.primary span{font-size:.92em;font-weight:500}
+.primary{background:#0d0d10;color:white;margin-top:26px;width:100%}
+.primary span{border-left:1px solid #ffffff66;padding-left:10px;line-height:1}
+.primary:enabled:hover,a.primary:hover{background:#28282d}
+.primary:active{transform:translateY(1px)}
+button:disabled{background:#e8e9eb;color:#676973;cursor:default}
+button:disabled span{border-color:#bdbec6}
+button[aria-busy=true]{cursor:wait}
+:focus-visible{outline:3px solid #057575;outline-offset:3px}
+.notice,small{font-size:.875rem;line-height:1.45;color:var(--soft);display:block;font-weight:400}
+.notice{margin-top:16px;text-align:center;text-wrap:balance}
+.notice span{display:block;margin-top:2px}
+.headline{display:flex;align-items:center;gap:14px}
+.headline h1{font-size:clamp(1.25rem,4.6vw,1.48rem)}
+.headline .subtitle{font-size:1rem;line-height:1.35}
+.badge{color:white;fill:#1e2227;width:39px;flex-shrink:0}
+#title:focus{outline:none}
+body:not([data-state]) .badge,[data-state=confirm] .badge{color:#17181d;fill:#f0f1f4}
+#confirm{flex-wrap:wrap;line-height:1.25;row-gap:5px}
+@media(max-width:390px){
+  #confirm{flex-direction:column}
+  #confirm span{border:0;padding:0}
+}
+[data-state=done] .badge,[data-state=repeat] .badge{fill:var(--accent);color:#0d2827}
+#body:not(:empty){margin-top:20px}
+.receipt .mailbox{padding:0;background:white;margin:20px 0 8px}
+dl{font-size:.89rem;line-height:1.45;color:#50515a}
+dl div{display:flex;flex-wrap:wrap;justify-content:space-between;padding:3px 0;gap:4px 8px}
+dd{font-variant-numeric:tabular-nums}
+#survey,#finish{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+fieldset{border:0;min-width:0}
+legend{font-weight:700;font-size:1.05rem;letter-spacing:-.02em;margin-bottom:9px}
+legend small{margin-top:2px;letter-spacing:0}
+.muted{color:var(--soft);font-size:.875rem;font-weight:500}
+label{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:1rem;line-height:1.38;cursor:pointer}
+label small{margin-top:1px}
+input{accent-color:#0c0d11;margin:0;width:19px;height:19px;flex:none;cursor:pointer}
+.actions{display:flex;align-items:center;gap:8px;margin-top:16px}
+.actions button{margin:0;min-height:48px;white-space:nowrap}
+#skip{color:var(--soft);padding:9px 12px;font-size:.925rem;font-weight:500}
+#skip:hover{background:#f3f4f6}
+#finish{font-weight:650}
+#finish:focus{outline:none}
+#failed{margin-top:16px;color:#a32935}
+@media(max-width:520px){
+  header{margin:30px auto 24px}
+  main{width:calc(100% - 24px);padding-bottom:26px}
+  .card{padding:24px 21px;border-radius:12px}
+  .headline{gap:10px}.badge{width:33px}
+  .receipt .mailbox{font-size:.93rem}
+  .actions button{padding:10px 12px}
+  #skip{padding:10px 6px}
+  .mailbox{gap:8px;padding:13px 11px;font-size:.93rem}
+  label{padding:9px 0}
+}
+@media(max-width:365px){
+  .card{padding:22px 16px}.headline h1{font-size:1.1rem}
+  .headline .subtitle{font-size:.92rem}
+  .actions{flex-wrap:wrap;justify-content:center;gap:1px}
+  dl div{display:block}
+  .mailbox{font-size:.86rem}
+}
+
+main{padding-top:clamp(24px,10vh,100px)} @media(max-width:480px){main{padding-top:16px}}</style>
+</head>
+<body>
+  <main>
+    <article class="card receipt">
+      <section role="status" aria-live="polite" aria-atomic="true">
+        <div class="headline">
+          <svg class="badge" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path id="mark" d="M10 13H30V27H10Z M10 13L20 21L30 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h1 id="title" tabindex="-1">이메일 수신거부</h1><p id="en" lang="en" class="subtitle">Unsubscribe from emails</p></div>
+        </div>
+        <p id="body"></p>
+        <p id="english" class="translation" lang="en"></p>
+        <div id="details" hidden>
+          <dl id="dates">
+            <div><dt>신청일 <span lang="en">/ Requested</span></dt><dd id="requested"></dd></div>
+            <div><dt>처리일 <span lang="en">/ Processed</span></dt><dd id="processed"></dd></div>
+          </dl>
+        </div>
+      </section>
+      <div id="confirmation" hidden>
+        <button type="button" class="primary" id="confirm">수신거부 확인 <span lang="en">Confirm unsubscribe</span></button>
+        <p class="notice">로그인 없이 무료로 수신을 거부할 수 있습니다.<span lang="en">No login required. Unsubscribing is free.</span></p>
+      </div>
+      <button type="button" class="primary" id="retry" hidden>다시 시도 <span lang="en">Retry</span></button>
+      <noscript>자바스크립트를 켜거나 원본 이메일에 ‘수신거부’라고 답장해 주세요.<br>Enable JavaScript or reply “Unsubscribe” to the original email.</noscript>
+      <section id="survey" hidden>
+        <fieldset>
+          <legend>수신거부 이유를 알려 주시겠어요? <span class="muted">(선택)</span><small lang="en">Why did you unsubscribe? (Optional)</small></legend>
+          <label><input name="reason" type="radio" value="no_interest"><span>더 이상 관심이 없어요<small lang="en">I’m no longer interested</small></span></label>
+          <label><input name="reason" type="radio" value="frequency"><span>이메일이 너무 자주 와요<small lang="en">I get too many emails</small></span></label>
+          <label><input name="reason" type="radio" value="no_consent"><span>이메일 수신에 동의한 적이 없어요<small lang="en">I never signed up for these emails</small></span></label>
+          <label><input name="reason" type="radio" value="irrelevant"><span>내용이 저와 관련이 없어요<small lang="en">The content isn’t relevant to me</small></span></label>
+          <label><input name="reason" type="radio" value="other"><span>기타<small lang="en">Other</small></span></label>
+        </fieldset>
+        <div class="actions">
+          <button id="send" type="button" class="primary" disabled>의견 보내기 <span lang="en">Submit</span></button>
+          <button id="skip" type="button">건너뛰기 <span lang="en">Skip</span></button>
+        </div>
+        <p id="failed" role="alert" hidden>수신거부는 완료되었지만 의견을 전송하지 못했습니다.<small lang="en">You’re unsubscribed. We couldn’t save your feedback.</small></p>
+      </section>
+      <p id="finish" role="status" tabindex="-1" hidden></p>
+    </article>
+  </main>
+<script>// Two idempotent POSTs at most, only after an explicit confirmation or feedback click.
+async function sendReceipt(url,init){
+  if(init.method!=='POST'||!['/v1/opt-out','/v1/feedback'].includes(new URL(url,location.origin).pathname))throw Error('Unsupported request');
+  for(let attempt=0;attempt<2;attempt++){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),attempt===0?10000:18000);
+    try{
+      const result=await fetch(url,{...init,signal:controller.signal});
+      if(attempt||!(result.status===408||result.status>=500))return result;
+    }catch(error){if(attempt)throw error}
+    finally{clearTimeout(timeout)}
+    await new Promise(ready=>setTimeout(ready,450));
+  }
+}
+const el=id=>document.getElementById(id);
+const success=['이 주소로 크리에이터 모집 관련 광고 이메일이 더 이상 발송되지 않습니다.',
+  'This address will no longer receive promotional emails about creator recruitment.'];
+const copy={
+  confirm:['이메일 수신거부','Unsubscribe from emails',
+    '아래 버튼을 누르시면 크리에이터 모집 관련 광고 이메일을 더 이상 받지 않게 됩니다.',
+    'Select “Confirm unsubscribe” to stop receiving promotional emails about creator recruitment.'],
+  done:['수신거부가 완료되었습니다','You’ve been unsubscribed',...success],
+  repeat:['이미 수신거부한 이메일입니다','You’re already unsubscribed',...success],
+  busy:['수신거부를 처리하고 있습니다','Processing your request…','',''],
+  pending:['수신거부 요청을 접수했습니다','Your request has been received',
+    '이메일 발송을 중단했습니다. 처리 결과는 14일 이내에 알려 드리겠습니다.',
+    'These emails have been stopped. We’ll notify you of the result within 14 days.'],
+  invalid:['링크를 확인해 주세요','This link is invalid',
+    '원본 이메일의 수신거부 링크를 다시 열거나, 해당 이메일에 ‘수신거부’라고 답장해 주세요.',
+    'Please open the link in the original email or reply “Unsubscribe” to that email.'],
+  error:['처리 결과를 확인할 수 없습니다','We couldn’t confirm your request',
+    '다시 시도하거나 원본 이메일에 ‘수신거부’라고 답장해 주세요.',
+    'Please try again or reply “Unsubscribe” to the original email.']
+};
+const token=location.hash.slice(1);
+const validToken=/^[A-Za-z0-9_-]{43}$/.test(token) && window.self===window.top;
+const completed=state=>state==='done'||state==='repeat';
+function display(state,record={}){
+  document.body.dataset.state=state;
+  ['title','en','body','english'].forEach((id,i)=>el(id).textContent=copy[state][i]);
+  el('confirmation').hidden=state!=='confirm';
+  if(state!=='confirm')el('mark').setAttribute('d',completed(state)?'M10 20 17 27 30 13':
+    state==='busy'?'M20 10V20L27 24':'M20 10V22 M20 29V29.2');
+  el('retry').hidden=state!=='error';
+  el('details').hidden=!completed(state);
+  el('survey').hidden=!((completed(state)||state==='pending')&&token&&!record.answered);
+  for(const k of ['requested','processed'])el(k).textContent=record[k]?record[k]+' (KST)':'';
+}
+window.addEventListener('hashchange',()=>location.reload());
+const post=(path,obj)=>sendReceipt('https://kr-mail-preferences.pages.dev'+path,{method:'POST',credentials:'omit',redirect:'error',
+  headers:{'Content-Type':'text/plain'},body:JSON.stringify(obj),referrerPolicy:'no-referrer',cache:'no-store'});
+let running=false;
+async function submit(event){
+  if(running||!event.isTrusted||window.top!==window.self||!validToken||document.prerendering||document.visibilityState!=='visible')return;
+  if(location.hash.slice(1)!==token)return display('invalid');
+  running=true;
+  display('busy');
+  try{
+    const result=await post('/v1/opt-out',{token,confirmed:true});
+    if(result.status===404)return display('invalid');
+    if(!result.ok)throw Error();
+    const data=await result.json();
+    if(data.state==='pending'&&data.requested)return display('pending',data);
+    if(!completed(data.state)||!data.requested||!data.processed)throw Error();
+    display(data.state,data);
+    try {history.replaceState(data,'',location.pathname)}catch{}
+  }catch{running=false;display('error')}
+  finally{el('title').focus({preventScroll:true})}
+}
+el('confirm').addEventListener('click',submit);
+el('retry').addEventListener('click',submit);
+
+// A response is optional and independent of the completed unsubscribe.
+const survey=el('survey'),send=el('send'),skip=el('skip');
+const choice=()=>survey.querySelector('input:checked')?.value;
+function finish(answered){
+  survey.hidden=true;
+  const bottom=el('finish');
+  bottom.textContent=answered?'의견을 보내 주셔서 감사합니다.':'이제 창을 닫으셔도 됩니다.';
+  const en=document.createElement('small');
+  en.lang='en';
+  en.textContent=answered?'Thank you for your feedback.':'You can close this window.';
+  bottom.append(en);
+  bottom.hidden=false;
+  bottom.focus({preventScroll:true});
+}
+survey.addEventListener('change',()=>{send.disabled=!choice();el('failed').hidden=true});
+skip.addEventListener('click',()=>finish(false));
+send.addEventListener('click',async()=>{
+  const reason=choice();
+  if(!reason||send.disabled||survey.hidden)return;
+  send.disabled=skip.disabled=survey.querySelector('fieldset').disabled=true;
+  send.setAttribute('aria-busy','true');
+  el('failed').hidden=true;
+  try{
+    const result=await post('/v1/feedback',{token,reason});
+    if(!result.ok||!(await result.json()).accepted)throw Error();
+    finish(true);
+  }catch{
+    send.disabled=skip.disabled=survey.querySelector('fieldset').disabled=false;
+    el('failed').hidden=false;
+  }finally{send.removeAttribute('aria-busy')}
+});
+// Opening, restoring, switching tabs or refreshing never submits a request.
+if(!token && completed(history.state?.state))display(history.state.state,history.state);
+else display(validToken?'confirm':'invalid');
+</script></body>
+</html>
